@@ -1,0 +1,48 @@
+<section class="py-32 bg-white">
+  <div class="max-w-7xl mx-auto px-6">
+    <header class="mb-16 text-center">
+      <h1 class="text-5xl md:text-7xl font-black text-gray-900 mb-6">{{ collection.title }}</h1>
+      {%- if collection.description != blank -%}
+        <p class="text-xl md:text-2xl text-gray-500 max-w-3xl mx-auto leading-relaxed">
+          {{ collection.description }}
+        </p>
+      {%- endif -%}
+    </header>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-12">
+      {%- for product in collection.products -%}
+        <a href="{{ product.url }}" class="group flex flex-col bg-gray-50 rounded-[3rem] overflow-hidden border border-gray-100 hover:shadow-2xl transition-all duration-500">
+          <div class="aspect-[4/3] overflow-hidden relative bg-gray-200">
+            {%- if product.featured_image -%}
+              <img src="{{ product.featured_image | image_url: width: 800 }}" alt="{{ product.title | escape }}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy">
+            {%- else -%}
+              <div class="w-full h-full flex items-center justify-center text-gray-400">Sin imagen</div>
+            {%- endif -%}
+            {%- if product.available == false -%}
+              <span class="absolute top-6 left-6 px-4 py-1.5 bg-red-500/90 backdrop-blur-md rounded-full text-sm font-bold text-white shadow-sm">Agotado</span>
+            {%- endif -%}
+          </div>
+          <div class="p-10 flex flex-col flex-grow justify-between">
+            <div>
+              <h3 class="text-3xl font-bold text-gray-900 mb-2">{{ product.title }}</h3>
+              <p class="text-lg text-gray-500 mb-6 line-clamp-2">{{ product.description | strip_html | truncatewords: 20 }}</p>
+            </div>
+            <div class="flex justify-between items-center mt-auto">
+              <span class="text-2xl font-black text-blue-600">{{ product.price | money }}</span>
+              <span class="btn-blue py-3 px-6 text-sm">Ver Detalles</span>
+            </div>
+          </div>
+        </a>
+      {%- else -%}
+        <p class="text-center col-span-full text-xl text-gray-500">No hay productos en esta colección.</p>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Colección Principal",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+    --font-jost: var(--font-jost);
+    --font-sans: var(--font-jost);
+    --color-primary: #000000;
+    --color-secondary: #7B27C1;
+    --color-white: #FFFFFF;
+    --color-grey-100: #F9FAFB;
+    --color-grey-200: #F3F4F6;
+    --color-grey-300: #E5E7EB;
+    --color-grey-400: #D1D5DB;
+    --color-grey-500: #9CA3AF;
+    --color-grey-600: #6B7280;
+    --color-grey-700: #4B5563;
+    --color-grey-800: #374151;
+    --color-grey-900: #1F2937;
+    --color-grey-950: #111827;
+}
+
+
+@layer components {
+    .btn {
+        @apply font-jost transition transform duration-200 rounded-full px-6 py-2 active:scale-95 hover:scale-105;
+    }
+    .btn-blue {
+        @apply bg-blue-600 hover:bg-blue-700 text-white shadow-md hover:shadow-lg;
+    }
+    .btn-white {
+        @apply bg-white hover:bg-gray-50 text-gray-700 shadow-md hover:shadow-lg;
+    }
+    .btn-outline {
+        @apply font-jost border-2 border-gray-300 text-gray-700 hover:bg-gray-50;
+    }
+    .nav-link {
+        @apply font-jost text-gray-600 hover:text-blue-600 transition;
+    }
+    .glass-header {
+        @apply sticky top-0 z-50 w-full bg-white/80 backdrop-blur-md shadow-sm border-b border-gray-200;
+    }
+    .logo {
+        @apply font-jost text-2xl font-bold text-gray-900 hover:opacity-80 transition flex items-center gap-2;
+    }
+}
+
+/* Clases de utilidad personalizadas */
+.hero-title {
+    @apply text-6xl font-extrabold text-center tracking-tight leading-tight w-full block;
+}
+
+.hero-subtitle {
+    @apply text-lg text-center max-w-2xl mx-auto mt-8 leading-relaxed block w-full;
+}
+
+@keyframes slide-in-right {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out;
+}

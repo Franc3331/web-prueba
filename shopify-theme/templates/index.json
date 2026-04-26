@@ -1,0 +1,27 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "title": "Eleva tu [Setup]",
+        "subtitle": "Nueva Colección 2026",
+        "description": "Descubre periféricos de alta precisión y gadgets diseñados para potenciar tu productividad y rendimiento en el juego.",
+        "button_text": "Ver Catálogo"
+      }
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "settings": {}
+    },
+    "contact": {
+      "type": "contact-form",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "testimonials",
+    "contact"
+  ]
+}
+

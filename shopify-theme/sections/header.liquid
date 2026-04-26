@@ -1,0 +1,57 @@
+<header class="glass-header">
+  <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-12">
+      <a href="{{ routes.root_url }}" class="text-2xl font-black text-gray-900 hover:opacity-80 transition">
+        {{ shop.name }}
+      </a>
+
+      <nav class="hidden md:block">
+        <ul class="flex gap-8 items-center">
+          {%- for link in linklists.main-menu.links -%}
+            <li>
+              <a href="{{ link.url }}" class="text-lg text-gray-600 hover:text-blue-600 transition font-medium {% if link.active %}text-blue-600{% endif %}">
+                {{ link.title }}
+              </a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+    </div>
+
+    <div class="flex items-center gap-6">
+      <a href="{{ routes.cart_url }}" class="relative p-2 text-gray-700 hover:opacity-70 transition">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+        </svg>
+        <span class="absolute top-0 right-0 bg-blue-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">
+          {{ cart.item_count }}
+        </span>
+      </a>
+
+      <div class="flex gap-4">
+        {%- if shop.customer_accounts_enabled -%}
+          {%- if customer -%}
+            <a href="{{ routes.account_url }}" class="btn-blue py-2 px-6 text-base">Mi Cuenta</a>
+          {%- else -%}
+            <a href="{{ routes.account_login_url }}" class="bg-white border border-gray-200 py-2 px-6 rounded-full font-bold hover:bg-gray-50 transition">Entrar</a>
+            <a href="{{ routes.account_register_url }}" class="btn-blue py-2 px-6 text-base">Registrarse</a>
+          {%- endif -%}
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "default": "main-menu",
+      "label": "Main Menu"
+    }
+  ]
+}
+{% endschema %}

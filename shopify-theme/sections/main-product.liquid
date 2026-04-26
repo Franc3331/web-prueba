@@ -1,0 +1,66 @@
+<section class="py-24 bg-white">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="flex items-center gap-4 text-blue-600 font-bold uppercase tracking-widest text-sm mb-12">
+      <a href="{{ routes.root_url }}" class="hover:opacity-70 transition">Inicio</a>
+      <span>/</span>
+      <a href="{{ routes.all_products_collection_url }}" class="hover:opacity-70 transition">Productos</a>
+      <span>/</span>
+      <span class="text-gray-500">{{ product.title }}</span>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-16">
+      <!-- Image Gallery -->
+      <div class="space-y-6">
+        <div class="aspect-square bg-gray-50 rounded-[3rem] overflow-hidden border border-gray-100 p-8 flex items-center justify-center">
+          <img src="{{ product.featured_image | image_url: width: 1000 }}" alt="{{ product.title | escape }}" class="w-full h-full object-contain hover:scale-105 transition-transform duration-500" id="MainImage">
+        </div>
+        {%- if product.images.size > 1 -%}
+          <div class="flex gap-4 overflow-x-auto pb-4">
+            {%- for image in product.images -%}
+              <button onclick="document.getElementById('MainImage').src='{{ image | image_url: width: 1000 }}'" class="w-24 h-24 bg-gray-50 rounded-2xl border-2 border-transparent hover:border-blue-600 overflow-hidden flex-shrink-0 transition-colors">
+                <img src="{{ image | image_url: width: 200 }}" alt="{{ image.alt | escape }}" class="w-full h-full object-cover">
+              </button>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <!-- Product Info -->
+      <div class="flex flex-col justify-center">
+        <h1 class="text-5xl md:text-6xl font-black text-gray-900 mb-6 leading-tight">{{ product.title }}</h1>
+        <div class="text-3xl font-black text-blue-600 mb-8">{{ product.price | money }}</div>
+        
+        <div class="prose prose-lg text-gray-500 mb-10 leading-relaxed">
+          {{ product.description }}
+        </div>
+
+        {%- form 'product', product, class: 'space-y-8' -%}
+          <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+          
+          <div class="flex items-center gap-6">
+            <div class="flex items-center border-2 border-gray-200 rounded-2xl bg-white p-2">
+              <button type="button" onclick="var el=document.getElementById('Quantity'); if(el.value>1)el.value--;" class="p-3 hover:text-blue-600 transition-colors font-bold text-xl">-</button>
+              <input type="number" id="Quantity" name="quantity" value="1" min="1" class="w-16 text-center font-bold text-xl text-gray-900 border-none focus:outline-none">
+              <button type="button" onclick="document.getElementById('Quantity').value++;" class="p-3 hover:text-blue-600 transition-colors font-bold text-xl">+</button>
+            </div>
+
+            <button type="submit" name="add" class="flex-grow btn-blue py-6 text-xl font-bold rounded-2xl shadow-xl shadow-blue-200 hover:shadow-2xl transition-all" {% if product.available == false %}disabled{% endif %}>
+              {%- if product.available -%}
+                Añadir al Carrito
+              {%- else -%}
+                Agotado
+              {%- endif -%}
+            </button>
+          </div>
+        {%- endform -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Producto Principal",
+  "settings": []
+}
+{% endschema %}

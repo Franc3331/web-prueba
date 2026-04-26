@@ -1,0 +1,96 @@
+<section class="relative h-[600px] md:h-[800px] flex items-center justify-center overflow-hidden bg-gray-900">
+  {%- if section.settings.image != blank -%}
+    <div class="absolute inset-0 z-0">
+      <img 
+        src="{{ section.settings.image | image_url: width: 2000 }}" 
+        alt="{{ section.settings.image.alt | escape }}" 
+        class="w-full h-full object-cover opacity-60 blur-[0.5px] scale-105"
+        loading="lazy"
+      >
+      <div class="absolute inset-0 bg-gradient-to-b from-black/20 via-black/40 to-white"></div>
+    </div>
+  {%- endif -%}
+
+  <div class="relative z-10 max-w-5xl mx-auto px-6 text-center flex flex-col items-center">
+    {%- if section.settings.subtitle != blank -%}
+      <span class="px-4 py-1.5 rounded-full bg-blue-600/10 text-blue-600 text-sm font-bold tracking-wider uppercase mb-6 backdrop-blur-md border border-blue-600/20">
+        {{ section.settings.subtitle }}
+      </span>
+    {%- endif -%}
+
+    <h2 class="text-5xl md:text-9xl font-black tracking-tight text-white mb-8 leading-[1.1]">
+      {{ section.settings.title | replace: '[', '<span class="bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-purple-400 to-indigo-400">' | replace: ']', '</span>' }}
+    </h2>
+
+    <p class="text-xl md:text-3xl text-gray-200 mb-12 leading-relaxed max-w-[900px] w-full text-center">
+      {{ section.settings.description }}
+    </p>
+
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-6 w-full">
+      <a href="{{ section.settings.button_link }}" class="bg-blue-600 text-white px-12 py-5 text-xl font-bold rounded-full hover:bg-blue-700 transition shadow-xl shadow-blue-500/20 text-center w-full sm:w-auto">
+        {{ section.settings.button_text }}
+      </a>
+      <a href="{{ section.settings.secondary_button_link }}" class="bg-white/10 backdrop-blur-md border-2 border-white/20 text-white px-12 py-5 text-xl font-bold rounded-full hover:bg-white hover:text-gray-900 transition text-center w-full sm:w-auto">
+        {{ section.settings.secondary_button_text }}
+      </a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero Kordata",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Background Image"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Nueva Colección 2026"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title (Use [ ] for gradient)",
+      "default": "Eleva tu [Setup]"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Descubre periféricos de alta precisión y gadgets diseñados para potenciar tu productividad."
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Primary Button Text",
+      "default": "Ver Catálogo"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Primary Button Link"
+    },
+    {
+      "type": "text",
+      "id": "secondary_button_text",
+      "label": "Secondary Button Text",
+      "default": "Más información"
+    },
+    {
+      "type": "url",
+      "id": "secondary_button_link",
+      "label": "Secondary Button Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Kordata"
+    }
+  ]
+}
+{% endschema %}
